@@ -1,0 +1,13 @@
+[Unit]
+Description=USB HID mouse gadget (configfs)
+Wants=sys-kernel-config.mount
+After=sys-kernel-config.mount systemd-modules-load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/usb-mouse-gadget up
+ExecStop=/usr/local/sbin/usb-mouse-gadget down
+
+[Install]
+WantedBy=multi-user.target

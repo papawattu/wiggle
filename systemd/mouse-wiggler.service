@@ -1,0 +1,13 @@
+[Unit]
+Description=Mouse wiggler
+Requires=usb-mouse-gadget.service
+After=usb-mouse-gadget.service
+
+[Service]
+EnvironmentFile=-/etc/default/mouse-wiggler
+ExecStart=/usr/bin/python3 /usr/local/bin/mouse-wiggler
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

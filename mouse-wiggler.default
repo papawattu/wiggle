@@ -1,0 +1,5 @@
+# Settings for mouse-wiggler.service (installed to /etc/default/mouse-wiggler)
+# Restart after editing:  sudo systemctl restart mouse-wiggler
+WIGGLE_MIN_INTERVAL=30
+WIGGLE_MAX_INTERVAL=90
+WIGGLE_DISTANCE=4
