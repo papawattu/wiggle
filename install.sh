@@ -28,7 +28,8 @@ install -m 644 "$DIR/systemd/usb-mouse-gadget.service" /etc/systemd/system/
 install -m 644 "$DIR/systemd/mouse-wiggler.service"    /etc/systemd/system/
 
 systemctl daemon-reload
-systemctl enable usb-mouse-gadget.service mouse-wiggler.service
+# reenable so a changed [Install] target (e.g. sysinit.target) takes effect on upgrades
+systemctl reenable usb-mouse-gadget.service mouse-wiggler.service
 
 echo
 echo "Installed. Reboot, then plug the Pi's USB data port (not PWR) into the laptop."

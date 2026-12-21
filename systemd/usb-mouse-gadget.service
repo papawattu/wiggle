@@ -1,7 +1,12 @@
 [Unit]
 Description=USB HID mouse gadget (configfs)
+# Start in early boot, right after the USB modules load, so the host never
+# sees the controller connected without a gadget behind it.
+DefaultDependencies=no
 Wants=sys-kernel-config.mount
 After=sys-kernel-config.mount systemd-modules-load.service
+Before=sysinit.target shutdown.target
+Conflicts=shutdown.target
 
 [Service]
 Type=oneshot
@@ -10,4 +15,4 @@ ExecStart=/usr/local/sbin/usb-mouse-gadget up
 ExecStop=/usr/local/sbin/usb-mouse-gadget down
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=sysinit.target
