@@ -47,12 +47,15 @@ up() {
     [ -e configs/c.1/hid.usb0 ] || ln -s functions/hid.usb0 configs/c.1/
 
     # wait for the UDC to appear (dwc2 may still be probing at boot)
+    udc=""
     for _ in $(seq 1 20); do
-        udc=$(ls /sys/class/udc 2>/dev/null | head -n1)
+        for f in /sys/class/udc/*; do
+            [ -e "$f" ] && { udc=${f##*/}; break; }
+        done
         [ -n "$udc" ] && break
         sleep 0.5
     done
-    if [ -z "${udc:-}" ]; then
+    if [ -z "$udc" ]; then
         echo "no UDC found — is dtoverlay=dwc2 set and the Pi rebooted?" >&2
         exit 1
     fi
