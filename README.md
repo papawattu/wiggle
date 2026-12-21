@@ -59,3 +59,7 @@ On Windows it appears under Device Manager → Mice and other pointing devices.
 - `wiggler.py` – sends the movements to `/dev/hidg0` (stdlib only)
 - `systemd/` – services that start both at boot
 - `install.sh` – enables the dwc2 overlay, modules and services
+
+## License
+
+MIT — see [LICENSE](LICENSE).
