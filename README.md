@@ -51,6 +51,7 @@ On Windows it appears under Device Manager → Mice and other pointing devices.
   so the SD card can't get corrupted.
 - **Faster boot:** `sudo systemctl disable bluetooth hciuart`, and disable Wi‑Fi
   (`dtoverlay=disable-wifi` in config.txt) once you no longer need SSH.
+- **Wi‑Fi:** the installer turns off Wi‑Fi power saving (via NetworkManager), which otherwise makes SSH to a Pi Zero W stall and drop.
 - **Pause it:** `sudo systemctl stop mouse-wiggler` (the mouse stays enumerated, just idle).
 
 ## Files

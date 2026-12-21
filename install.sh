@@ -20,7 +20,12 @@ fi
 # 2. Load the gadget modules at boot
 printf 'dwc2\nlibcomposite\n' > /etc/modules-load.d/mouse-wiggler.conf
 
-# 3. Install scripts, config and services
+# 3. Disable Wi-Fi power saving: on the Pi Zero W (brcmfmac) it makes SSH stall and drop
+if [ -d /etc/NetworkManager/conf.d ]; then
+    printf '[connection]\nwifi.powersave = 2\n' > /etc/NetworkManager/conf.d/wifi-powersave-off.conf
+fi
+
+# 4. Install scripts, config and services
 install -m 755 "$DIR/usb-mouse-gadget.sh" /usr/local/sbin/usb-mouse-gadget
 install -m 755 "$DIR/wiggler.py"          /usr/local/bin/mouse-wiggler
 [ -f /etc/default/mouse-wiggler ] || install -m 644 "$DIR/mouse-wiggler.default" /etc/default/mouse-wiggler
